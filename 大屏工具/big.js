@@ -18,7 +18,8 @@ function auto(){
   return /X11; Linux/.test(u)&&!/CrOS/.test(u)&&L>=1600;   /* 有些大屏的瀏覽器會自稱是 Linux 電腦 */
 }
 var big=set==='1'||set!=='0'&&auto();
-window.__big=big;if(big)R.classList.add('big');
+window.__big=big;   /* 名稱不能用 big：遊戲的大按鈕就叫 .big，按下的效果會套到整個網頁 */
+if(big)R.classList.add('rsfBig');
 
 /* ---------- 2. 舊瀏覽器的 CSS ---------- */
 function sel(s){try{D.createDocumentFragment().querySelector(s);return true;}catch(e){return false;}}
@@ -119,9 +120,9 @@ if(window.__cssOld){
 
 /* ---------- 3. 大屏模式的樣式 ---------- */
 if(big){var s=D.createElement('style');s.id='bigCss';
-  s.textContent='html.big *,html.big *::before,html.big *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}'+
-    'html.big .ov *,html.big .ov *::before,html.big .ov *::after{animation-iteration-count:1!important}'+
-    'html.big #goE2,html.big #rk2{display:block!important}#faMenu.seA #faTwo{display:none!important}'+
+  s.textContent='html.rsfBig *,html.rsfBig *::before,html.rsfBig *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}'+
+    'html.rsfBig .ov *,html.rsfBig .ov *::before,html.rsfBig .ov *::after{animation-iteration-count:1!important}'+
+    'html.rsfBig #goE2,html.rsfBig #rk2{display:block!important}#faMenu.seA #faTwo{display:none!important}'+
     /* 雙人選槍：左半邊 P1、右半邊 P2，各自一欄五把槍，不用捲動 */
     '@ .pcols{position:absolute!important;left:calc(2.4*var(--u))!important;right:calc(2.4*var(--u))!important;top:calc(12*var(--u))!important;bottom:calc(12*var(--u))!important;width:auto!important;height:auto!important;max-height:none!important;display:flex!important;flex-direction:row!important;overflow:visible!important;background:none!important;box-shadow:none!important;padding:0!important}'+
     '@ .pcol{flex:1 1 0!important;min-width:0!important;width:auto!important;height:100%!important;display:flex!important;flex-direction:column!important;margin:0!important;padding:calc(1.2*var(--u))!important;border-radius:calc(2.4*var(--u))!important;background:#171830!important;overflow:hidden!important}'+
@@ -140,8 +141,8 @@ if(big){var s=D.createElement('style');s.id='bigCss';
     /* 排位頁的雙人同機：放在技能鈕左邊，樣子一樣 */
     '~ #rkOv #rk2{position:absolute!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:0!important;min-height:0!important;width:max(160px,calc(25*var(--u)))!important;height:max(48px,calc(6.8*var(--u)))!important;right:calc(var(--gp) + env(safe-area-inset-right,0px) + max(160px,25*var(--u)) + max(8px,1.4*var(--u)))!important;bottom:calc(var(--cb) + max(48px,6.8*var(--u)) + 1.2*var(--u) + 4px + env(safe-area-inset-bottom,0px))!important;border:0!important;border-radius:980px!important;background:#2b2c52!important;box-shadow:0 4px 12px rgba(10,11,28,.45)!important;color:#ecece6!important;font-size:max(15px,calc(2*var(--u)))!important;font-weight:700!important;line-height:1.1!important}'+
     '~ #rk2 br{display:none!important}~ #rk2 small{margin:0 0 0 .8em!important;font-size:max(12px,calc(1.6*var(--u)))!important;color:#c9cad9!important;font-weight:600!important}'+
-    'html.big .lg,html.big .ov:not(.pg):not(#menu)>*,html.big .setbox{background-color:#ecece6}';
-  s.textContent=s.textContent.replace(/@ /g,'html.big:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6) #pick .pickbox.two ').replace(/~ /g,'html.big:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6) ');   /* 要蓋過遊戲原本疊很多層的寫法 */
+    'html.rsfBig .lg,html.rsfBig .ov:not(.pg):not(#menu)>*,html.rsfBig .setbox{background-color:#ecece6}';
+  s.textContent=s.textContent.replace(/@ /g,'html.rsfBig:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6) #pick .pickbox.two ').replace(/~ /g,'html.rsfBig:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6) ');   /* 要蓋過遊戲原本疊很多層的寫法 */
   D.head.appendChild(s);}
 
 /* ---------- 雙人同機（只有大屏模式有）：左右分割，左邊 P1、右邊 P2 ---------- */

@@ -1,5 +1,5 @@
 /* 少畫看不到的東西（ES5）：畫面外的角色、槍、場外景物不送進顯示晶片；遠處的槍改用簡化模型。只影響畫面，不影響判定 */
-var bgV=0,bgF=0,bgT=new Float32Array(16);
+var bgV=0,bgF=0,bgM=.0035,bgT=new Float32Array(16);
 /* 方塊有沒有在畫面裡：八個角都在同一側外面就是沒有 */
 function bgBox(P,V,a,b){
   var i,j,k,x,y,z,w,o=[0,0,0,0,0],M=bgT;
@@ -19,9 +19,9 @@ function bgPl(P,V,E,p){
   d*=2.1445/P[5];bgF=d>20?2:d>11?1:0;   /* 開鏡放大時照放大後的距離算 */
 }
 /* 簡化模型：同一小格裡的頂點併成一個 */
-function bgLow(t,e,Y){
+function bgLow(t,e,Y,mid){
   if(e.length<360)return null;
-  var S=.014,c={},m,q=[],i,j,k,a,n=t.length/9,id=new Int32Array(n),v=[],x=[],u={},d={},g;
+  var S=mid||.014,c={},m,q=[],i,j,k,a,n=t.length/9,id=new Int32Array(n),v=[],x=[],u={},d={},g;
   for(i=0;i<n;i++){
     k=Math.round(t[i*9]/S)+","+Math.round(t[i*9+1]/S)+","+Math.round(t[i*9+2]/S);
     m=c[k];if(m===undefined){m=c[k]=q.length;q.push([0,0,0,0]);}
@@ -36,13 +36,13 @@ function bgLow(t,e,Y){
     if(L<1e-7)continue;
     j=a[0]<a[1]&&a[0]<a[2]?0:a[1]<a[2]?1:2;g=a[j]+"_"+a[(j+1)%3]+"_"+a[(j+2)%3];if(d[g])continue;d[g]=1;
     for(j=0;j<3;j++){
-      k=e[i+j]*9;g=Math.sqrt(t[k+3]*t[k+3]+t[k+4]*t[k+4]+t[k+5]*t[k+5])||1;
-      m=a[j]+"|"+Math.round(nx/L*3)+","+Math.round(ny/L*3)+","+Math.round(nz/L*3)+"|"+Math.round(t[k+6]*24)+","+Math.round(t[k+7]*24)+","+Math.round(t[k+8]*24)+"|"+g.toFixed(1);
+      k=e[i+j]*9;g=Math.sqrt(t[k+3]*t[k+3]+t[k+4]*t[k+4]+t[k+5]*t[k+5])||1;if(mid){L=g;nx=t[k+3];ny=t[k+4];nz=t[k+5];}
+      m=a[j]+"|"+Math.round(nx/L*(mid?6:3))+","+Math.round(ny/L*(mid?6:3))+","+Math.round(nz/L*(mid?6:3))+"|"+Math.round(t[k+6]*24)+","+Math.round(t[k+7]*24)+","+Math.round(t[k+8]*24)+"|"+g.toFixed(1);
       if(u[m]===undefined){u[m]=v.length/9;A=q[a[j]];v.push(A[0]/A[3],A[1]/A[3],A[2]/A[3],nx/L*g,ny/L*g,nz/L*g,t[k+6],t[k+7],t[k+8]);}
       x.push(u[m]);
     }
   }
-  return x.length&&x.length<e.length*.7?Y(v,x):null;
+  return x.length&&x.length<e.length*(mid?.85:.7)?Y(v,x):null;
 }
 /* 場外景物分成 40 公尺見方的格子，每格記下範圍，看不到的格子不畫 */
 function bgSort(t){
@@ -56,21 +56,28 @@ function bgSort(t){
   }
   o.R=R;return o;
 }
-function bgMap(h,P,V,R,k,s,f){
-  var i,q=-1,e=0;h.drawArrays(4,0,k);
+function bgMap(h,P,V,R,k,s,f,B){
+  var i,q=-1,e=0,b;
+  for(i=0;i<B.length;i++){b=B[i];if(!b[1])continue;
+    if(bgBox(P,V,b[2],b[3])){if(q>=0&&b[0]-e<400)e=b[0]+b[1];else{if(q>=0)h.drawArrays(4,q,e-q);q=b[0];e=q+b[1];}}}
+  if(q>=0)h.drawArrays(4,q,e-q);q=-1;
   for(i=0;i<R.length;i++)if(bgBox(P,V,R[i][2],R[i][3])){if(q>=0&&R[i][0]===e)e+=R[i][1];else{if(q>=0)h.drawArrays(4,k+q,e-q);q=R[i][0];e=q+R[i][1];}}
   if(q>=0)h.drawArrays(4,k+q,e-q);
   h.drawArrays(4,s,f-s);
 }
+/* 每塊掩體在頂點裡的範圍；直接從頂點算大小，頂上的管子也包得住 */
+function bgBoxes(L,a){
+  return L.map(function(o){var i,j,v,m=[1e9,1e9,1e9],n=[-1e9,-1e9,-1e9];for(i=o._v;i<o._v+o._n;i++)for(j=0;j<3;j++){v=a[i*10+j];if(v<m[j])m[j]=v;if(v>n[j])n[j]=v;}return [o._v,o._n,m,n];});
+}
 /* 二十公尺外的角色：精簡模型再併一次，只換索引，動作照舊 */
-var bgC=null;
-function bgIdx(h,v,ix,ln,bb){
-  var d=new DataView(v.buffer,v.byteOffset,v.byteLength),n=v.byteLength/20,c={},id=new Uint16Array(n),S=.045,i,j,k,q=0,o=[],N=[],a,b,e,s=[bb[1][0]-bb[0][0],bb[1][1]-bb[0][1],bb[1][2]-bb[0][2]];
+var bgC=null,bgD=null;
+function bgIdx(h,v,ix,ln,bb,S){
+  var d=new DataView(v.buffer,v.byteOffset,v.byteLength),n=v.byteLength/20,c={},id=new Uint16Array(n),i,j,k,q=0,o=[],N=[],a,b,e,s=[bb[1][0]-bb[0][0],bb[1][1]-bb[0][1],bb[1][2]-bb[0][2]];
   for(i=0;i<n;i++){k="";for(j=0;j<3;j++)k+=Math.round(d.getUint16(i*20+j*2,true)/65535*s[j]/S)+",";k+=d.getUint8(i*20+12)+","+d.getUint8(i*20+15);if(c[k]===undefined)c[k]=i;id[i]=c[k];}
-  for(j=0;j<3;j++){
+  for(j=0;j<ln.length;j++){
     k=o.length;var u={};
     for(i=0;i<ln[j];i++,q+=3){a=id[ix[q]];b=id[ix[q+1]];e=id[ix[q+2]];if(a===b||b===e||a===e)continue;var y=a<b&&a<e?a+"_"+b+"_"+e:b<e?b+"_"+e+"_"+a:e+"_"+a+"_"+b;if(u[y])continue;u[y]=1;o.push(a,b,e);}
     N.push((o.length-k)/3);
   }
-  bgC={n:N,b:h.createBuffer()};h.bindBuffer(h.ELEMENT_ARRAY_BUFFER,bgC.b);h.bufferData(h.ELEMENT_ARRAY_BUFFER,new Uint16Array(o),h.STATIC_DRAW);
+  var r={n:N,b:h.createBuffer()};h.bindBuffer(h.ELEMENT_ARRAY_BUFFER,r.b);h.bufferData(h.ELEMENT_ARRAY_BUFFER,new Uint16Array(o),h.STATIC_DRAW);return r;
 }
