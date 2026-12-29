@@ -51,6 +51,17 @@ j=r(j,'X1.two=!1,b("#rkOv").classList.remove("show"),He(!0),sP()','X1.two=!!t,b(
 j=r(j,'X1.two?2:1,function(a){DA(a,{','X1.two?2:1,function(a){if(X1.two){X1.mp=a;b("#rkSearch").classList.remove("show");My(!0,!1,"rk");return}DA(a,{','投完地圖後兩人選槍')
 j=r(j,'if(qr==="ffa"){fQ(Y0.map,Y7);return}','if(qr==="ffa"){fQ(Y0.map,Y7);return}if(qr==="rk"){tU(X1.mp);return}','排位雙人開打')
 j=r(j,'fr(Y7,vc,null,qr)}});var jt=','qr==="rk"?(X1.slots=null,b("#pick").classList.remove("show"),ye()):fr(Y7,vc,null,qr)}});var jt=','排位雙人按返回')
+# 移動搖桿：底座固定在原本的位置，只有中間的桿子動（和 Ultra v5.9.3 一樣）。按在底座附近，從底座中心算方向；按在別的地方，從按下的那一點算
+i=j.index('function lH(t){');k=j.index('function Gp(t){var e=Y1[t];e.jb.style.display',i)
+assert 'r.joy.ox=r.joy.x-i*n/f' in j[i:k],'搖桿'
+j=j[:i]+('function lH(t){var e=Y1[t],n=ar[t].joy,r=e.jh.getBoundingClientRect(),g=Gs(),a=n.x,i=n.y,o,f,s,c;'
+ 'n.k=r.width?r.width/(2*g+16):1,n.r=g*n.k,n.hx=r.width?r.left+r.width/2:a,n.hy=r.width?r.top+r.height/2:i,o=a-n.hx,f=i-n.hy,'
+ 'o*o+f*f<Math.pow(n.r*1.35,2)?(n.ox=n.hx,n.oy=n.hy):(n.ox=a,n.oy=i),s=kv(t,n.hx,n.hy),c=Math.abs(n.k-1)<.01?"":"scale("+n.k+")",'
+ 'e.jb.style.left=s[0]+"px",e.jb.style.top=s[1]+"px",e.jb.style.webkitTransform=e.jb.style.transform=e.jk.style.webkitTransform=e.jk.style.transform=c,'
+ 'e.jb.style.display=e.jk.style.display="block",e.jh.style.display="none",uH(t)}'
+ 'function uH(t){var e=Y1[t],r=ar[t].joy,n=r.r||Gs(),a=bt[t].rot?-1:1,i=(r.x-r.ox)*a,o=(r.y-r.oy)*a,f=Math.sqrt(i*i+o*o),s=kv(t,r.hx,r.hy);'
+ 'f>n&&(i*=n/f,o*=n/f),e.jk.style.left=s[0]+i+"px",e.jk.style.top=s[1]+o+"px"}')+j[k:]
+j=r(j,'f.joy.id!==null){var c=Gs(),','f.joy.id!==null){var c=f.joy.r||Gs(),','搖桿行程')
 # 5. index.html：big.js 放在主要樣式的後面
 i=h.index('</style>',h.index('<style>*{box-sizing'))+8
 b=open(here+'/big.js','rb').read();bn='big-'+hashlib.sha256(b).hexdigest()[:10]+'.js'
