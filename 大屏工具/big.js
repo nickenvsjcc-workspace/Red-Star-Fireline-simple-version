@@ -4,7 +4,7 @@
    3. 大屏模式關掉毛玻璃、大片陰影和一直跑的裝飾動畫。 */
 (function(){
 'use strict';
-var D=document,R=D.documentElement,K='rsf_big',N=navigator,T=window.__oldTest||{};   /* __oldTest 只給自動測試用，假裝沒有某個功能 */
+var D=document,R=D.documentElement,K='big:rsf_big',N=navigator,T=window.__oldTest||{};   /* __oldTest 只給自動測試用，假裝沒有某個功能 */
 
 /* ---------- 1. 是不是大屏 ---------- */
 var set='auto',q=/[?&]big=([01]|auto)/.exec(location.search);
@@ -12,7 +12,7 @@ try{set=localStorage.getItem(K)||'auto';if(q){set=q[1];localStorage.setItem(K,se
 function auto(){
   var u=N.userAgent||'',s=window.screen||{},a=/Android ?(\d+)?/.exec(u),L=Math.max(s.width||0,s.height||0),S=Math.min(s.width||0,s.height||0),
       touch='ontouchstart' in window||N.maxTouchPoints>0;
-  if(window.__bigDef)return S>=600;                    /* 大屏版自己的網址：除了手機都開 */
+  if(window.__bigDef)return true;                      /* 大屏版自己的網址：全部裝置都開，才都有雙人同機 */
   if(!touch||S<700)return false;                       /* 手機不算 */
   if(a)return L>=1600||(+a[1]||99)<=9;                 /* Android：寬 1600 以上，或 Android 9 以下的大螢幕 */
   return /X11; Linux/.test(u)&&!/CrOS/.test(u)&&L>=1600;   /* 有些大屏的瀏覽器會自稱是 Linux 電腦 */
@@ -121,12 +121,12 @@ if(window.__cssOld){
 if(big){var s=D.createElement('style');s.id='bigCss';
   s.textContent='html.big *,html.big *::before,html.big *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}'+
     'html.big .ov *,html.big .ov *::before,html.big .ov *::after{animation-iteration-count:1!important}'+
-    'html.big #goE2{display:block!important}#faMenu.seA #faTwo{display:none!important}'+
+    'html.big #goE2,html.big #rk2{display:block!important}#faMenu.seA #faTwo{display:none!important}'+
     /* 雙人選槍：左半邊 P1、右半邊 P2，各自一欄五把槍，不用捲動 */
     '@ .pcols{position:absolute!important;left:calc(2.4*var(--u))!important;right:calc(2.4*var(--u))!important;top:calc(12*var(--u))!important;bottom:calc(12*var(--u))!important;width:auto!important;height:auto!important;max-height:none!important;display:flex!important;flex-direction:row!important;overflow:visible!important;background:none!important;box-shadow:none!important;padding:0!important}'+
     '@ .pcol{flex:1 1 0!important;min-width:0!important;width:auto!important;height:100%!important;display:flex!important;flex-direction:column!important;margin:0!important;padding:calc(1.2*var(--u))!important;border-radius:calc(2.4*var(--u))!important;background:#171830!important;overflow:hidden!important}'+
     '@ #pc1{margin-left:calc(2.4*var(--u))!important}'+
-    '@ .ph{flex:none!important;font-size:calc(2.4*var(--u))!important;font-weight:700!important;line-height:1.2!important;margin:0 0 calc(1*var(--u))!important;padding:0!important;text-align:left!important}'+
+    '@ .ph{display:block!important;visibility:visible!important;flex:none!important;font-size:calc(2.4*var(--u))!important;font-weight:700!important;line-height:1.2!important;margin:0 0 calc(1*var(--u))!important;padding:0!important;text-align:left!important}'+
     '@ #pc0 .ph{color:#8DB4FF!important}@ #pc1 .ph{color:#FF9A6B!important}'+
     '@ .cards{flex:1 1 0!important;min-height:0!important;width:auto!important;display:flex!important;flex-direction:column!important;margin:0!important;padding:0!important;overflow:visible!important}'+
     '@ .card{flex:1 1 0!important;min-height:0!important;width:auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;margin:0 0 calc(.9*var(--u))!important;padding:0 calc(1.8*var(--u))!important;border-radius:calc(1.6*var(--u))!important;box-shadow:none!important;border:calc(.45*var(--u)) solid transparent!important}'+
@@ -137,8 +137,11 @@ if(big){var s=D.createElement('style');s.id='bigCss';
     '@ .pgIn{background:none!important;box-shadow:none!important;border:0!important}@ #pc1{border:0!important}@ #pickEv,@ .gaI,@ .gaCv,@ .btL,@ #eqSt,@ #skRow{display:none!important}'+
     '@ .pkFt{position:absolute!important;left:0!important;right:0!important;top:auto!important;bottom:calc(2*var(--u))!important;height:calc(8*var(--u))!important;display:flex!important;justify-content:center!important;align-items:center!important;margin:0!important;padding:0!important;background:none!important}'+
     '@ .pkFt .pbtns{position:static!important;display:flex!important;margin:0!important;width:auto!important}@ #pickGo{position:static!important;margin:0!important;min-width:calc(34*var(--u))!important;height:calc(7.4*var(--u))!important}'+
+    /* 排位頁的雙人同機：放在技能鈕左邊，樣子一樣 */
+    '~ #rkOv #rk2{position:absolute!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:0!important;min-height:0!important;width:max(160px,calc(25*var(--u)))!important;height:max(48px,calc(6.8*var(--u)))!important;right:calc(var(--gp) + env(safe-area-inset-right,0px) + max(160px,25*var(--u)) + max(8px,1.4*var(--u)))!important;bottom:calc(var(--cb) + max(48px,6.8*var(--u)) + 1.2*var(--u) + 4px + env(safe-area-inset-bottom,0px))!important;border:0!important;border-radius:980px!important;background:#2b2c52!important;box-shadow:0 4px 12px rgba(10,11,28,.45)!important;color:#ecece6!important;font-size:max(15px,calc(2*var(--u)))!important;font-weight:700!important;line-height:1.1!important}'+
+    '~ #rk2 br{display:none!important}~ #rk2 small{margin:0 0 0 .8em!important;font-size:max(12px,calc(1.6*var(--u)))!important;color:#c9cad9!important;font-weight:600!important}'+
     'html.big .lg,html.big .ov:not(.pg):not(#menu)>*,html.big .setbox{background-color:#ecece6}';
-  s.textContent=s.textContent.replace(/@ /g,'html.big:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6) #pick .pickbox.two ');   /* 要蓋過遊戲原本疊很多層的寫法 */
+  s.textContent=s.textContent.replace(/@ /g,'html.big:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6) #pick .pickbox.two ').replace(/~ /g,'html.big:not(#n1):not(#n2):not(#n3):not(#n4):not(#n5):not(#n6) ');   /* 要蓋過遊戲原本疊很多層的寫法 */
   D.head.appendChild(s);}
 
 /* ---------- 雙人同機（只有大屏模式有）：左右分割，左邊 P1、右邊 P2 ---------- */

@@ -45,6 +45,12 @@ j=r(j,'var e=A.players[0],r=e.team===t,n=t>=0?rQ(t):null;n?_4(0,r?"回合勝利"
  'for(var n=t>=0?rQ(t):null,i=0,r;i<Q3();i++)r=A.players[i].team===t,n?_4(i,r?"回合勝利":"回合結束",(r?"你":ke(n))+" 拿下這回合　"+(A.score[t]||0)+" 分",3,r?"win":"lose"):_4(i,"平手","這回合沒有人得分",3,"go");o1(n&&n.i<Q3()?"win":t<0?"beep":"lose")','兩邊都顯示回合結果')
 j=r(j,'a.textContent=n?"勝利！":"第 "+r+" 名",a.style.color=n?"":"#C9CAD9",b("#resS").innerHTML=\'<span class="sA">\'+(A.score[e.team]||0)','A.two&&(e=t[0],n=!0);a.textContent=A.two?ke(e)+" 獲勝！":n?"勝利！":"第 "+r+" 名",a.style.color=n?"":"#C9CAD9",b("#resS").innerHTML=\'<span class="sA">\'+(A.score[e.team]||0)','雙人結算')
 j=r(j,'if(A.fa){var t=A.fa.src==="queue";I3.go=A.sea?A.sea.k:"",Zr(),t?Lw():fr(!1,!1,null,"ffa");return}','if(A.fa){var t=A.fa.src==="queue",w=A.two;I3.go=A.sea?A.sea.k:"",Zr(),t?Lw():fr(w,!1,null,"ffa");return}','再來一局')
+# 排位的雙人同機：兩個人同隊，其他八個是電腦，不走線上配對
+j=r(j,'function kA(t){var e=H.pro;','b("#rk2").addEventListener("click",function(){kA(!0)});function kA(t){var e=H.pro;','排位雙人入口')
+j=r(j,'X1.two=!1,b("#rkOv").classList.remove("show"),He(!0),sP()','X1.two=!!t,b("#rkOv").classList.remove("show"),He(!0),t?(X1.fa=!1,X1.few="雙人同機",cP()):sP()','排位雙人直接開')
+j=r(j,'X1.two?2:1,function(a){DA(a,{','X1.two?2:1,function(a){if(X1.two){X1.mp=a;b("#rkSearch").classList.remove("show");My(!0,!1,"rk");return}DA(a,{','投完地圖後兩人選槍')
+j=r(j,'if(qr==="ffa"){fQ(Y0.map,Y7);return}','if(qr==="ffa"){fQ(Y0.map,Y7);return}if(qr==="rk"){tU(X1.mp);return}','排位雙人開打')
+j=r(j,'fr(Y7,vc,null,qr)}});var jt=','qr==="rk"?(X1.slots=null,b("#pick").classList.remove("show"),ye()):fr(Y7,vc,null,qr)}});var jt=','排位雙人按返回')
 # 5. index.html：big.js 放在主要樣式的後面
 i=h.index('</style>',h.index('<style>*{box-sizing'))+8
 b=open(here+'/big.js','rb').read();bn='big-'+hashlib.sha256(b).hexdigest()[:10]+'.js'

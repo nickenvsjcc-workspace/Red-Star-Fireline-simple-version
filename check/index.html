@@ -134,9 +134,9 @@ var CAP={};
 function mkGL(c,k){if(off(k))return null;var o={antialias:false,alpha:false,preserveDrawingBuffer:false,powerPreference:'high-performance'};try{return c.getContext(k,o)||(k==='webgl'?c.getContext('experimental-webgl',o):null);}catch(e){return null;}}
 function detGL(k){var c=document.createElement('canvas');c.addEventListener('webglcontextcreationerror',function(e){if(e.statusMessage)CAP.why=String(e.statusMessage).replace(/\s+/g,' ').slice(0,160);});var g=mkGL(c,k);if(!g)return null;var x=g.getExtension('WEBGL_debug_renderer_info'),r='';try{r=g.getParameter(x&&ENV.eng!=='Gecko'?x.UNMASKED_RENDERER_WEBGL:g.RENDERER);}catch(e){}
   var o={r:r,tex:g.getParameter(g.MAX_TEXTURE_SIZE),pr:0};try{o.pr=g.getShaderPrecisionFormat(g.FRAGMENT_SHADER,g.HIGH_FLOAT).precision;}catch(e2){}var l=g.getExtension('WEBGL_lose_context');if(l)l.loseContext();return o;}
-function tryStore(n){try{if(off(n==='localStorage'?'ls':n))return false;var s=window[n];s.setItem('rsf_try','1');var ok=s.getItem('rsf_try')==='1';s.removeItem('rsf_try');return ok;}catch(e){return false;}}
+function tryStore(n){try{if(off(n==='localStorage'?'ls':n))return false;var s=window[n];s.setItem('big:rsf_try','1');var ok=s.getItem('big:rsf_try')==='1';s.removeItem('big:rsf_try');return ok;}catch(e){return false;}}
 function lim(ms,fn){return function(cb){var d=0,f=function(v){if(d)return;d=1;clearTimeout(t);cb(v);},t=setTimeout(function(){f(false);},ms);try{fn(f);}catch(e){f(false);}};}
-var tryIDB=lim(3000,function(f){if(off('idb')||!window.indexedDB){f(false);return;}var q=indexedDB.open('rsf-diag',1);q.onupgradeneeded=function(){q.result.createObjectStore('kv');};q.onerror=function(){f(false);};q.onsuccess=function(){CAP.db=q.result;f(true);};});
+var tryIDB=lim(3000,function(f){if(off('idb')||!window.indexedDB){f(false);return;}var q=indexedDB.open('big-diag',1);q.onupgradeneeded=function(){q.result.createObjectStore('kv');};q.onerror=function(){f(false);};q.onsuccess=function(){CAP.db=q.result;f(true);};});
 var tryWorker=lim(3000,function(f){if(off('worker')||!window.Worker){f(false);return;}
   var u=URL.createObjectURL(new Blob(["onmessage=function(e){var g='no';try{if(self.OffscreenCanvas&&new OffscreenCanvas(4,4).getContext('webgl'))g='webgl'}catch(x){}postMessage([e.data*2,g,!!self.indexedDB])}"],{type:'text/javascript'})),w=new Worker(u);
   w.onmessage=function(e){CAP.wGL=e.data[1]==='webgl';w.terminate();URL.revokeObjectURL(u);f(e.data[0]===42);};w.onerror=function(){w.terminate();f(false);};w.postMessage(21);});
@@ -151,9 +151,9 @@ function detCap(done){
 /* ---------- 存結果：IndexedDB → localStorage → 只留在這一頁 ---------- */
 var RES=[],AV='';
 function mode(){return CAP.idb?'idb':CAP.ls?'ls':'mem';}
-function save(){var s=JSON.stringify({r:RES,av:AV});if(mode()==='idb'){try{CAP.db.transaction('kv','readwrite').objectStore('kv').put(s,'res');}catch(e){}}else if(mode()==='ls'){try{localStorage.setItem('rsf_diag',s);}catch(e2){}}}
+function save(){var s=JSON.stringify({r:RES,av:AV});if(mode()==='idb'){try{CAP.db.transaction('kv','readwrite').objectStore('kv').put(s,'res');}catch(e){}}else if(mode()==='ls'){try{localStorage.setItem('big:rsf_diag',s);}catch(e2){}}}
 function load(cb){var f=function(s){try{var o=JSON.parse(s||'{}');RES=(o.r||[]).map(clean).filter(Boolean);AV=String(o.av||'').slice(0,8);}catch(e){}cb();};
-  if(mode()==='idb'){try{var q=CAP.db.transaction('kv').objectStore('kv').get('res');q.onsuccess=function(){f(q.result);};q.onerror=function(){f('');};}catch(e){f('');}}else if(mode()==='ls')f(localStorage.getItem('rsf_diag'));else f('');}
+  if(mode()==='idb'){try{var q=CAP.db.transaction('kv').objectStore('kv').get('res');q.onsuccess=function(){f(q.result);};q.onerror=function(){f('');};}catch(e){f('');}}else if(mode()==='ls')f(localStorage.getItem('big:rsf_diag'));else f('');}
 function clean(r){if(!r||typeof r!=='object'||!Array.isArray(r.s)||r.s.length!==3)return null;var S=function(v,n){return String(v==null?'':v).slice(0,n||60);},N=function(v){v=+v;return isFinite(v)?Math.round(Math.max(0,v)*100)/100:0;};
   return {id:S(r.id,24),v:S(r.v,8),b:S(r.b),bv:S(r.bv,30),eng:S(r.eng,12),os:S(r.os,20),av:S(r.av,8),api:S(r.api,20),gpu:S(r.gpu,90),t:N(r.t),dur:N(r.dur),s:r.s.map(function(x){x=x||{};return {fps:N(x.fps),ft:N(x.ft),sd:N(x.sd),p95:N(x.p95),max:N(x.max),n:N(x.n)};})};}
 
