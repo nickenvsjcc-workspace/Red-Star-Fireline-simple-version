@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """從一份 Ultra 網站產生大屏版網站。
-用法：python3 build.py Ultra網站資料夾 大屏版repo資料夾
-不會動到大屏版 repo 裡的 v3.9/ 和 大屏工具/。產生後自己看過、測過再上傳。"""
+用法：python3 build.py Ultra網站資料夾 大屏版repo資料夾/v5.9
+主網址是 v3.9（2026-12-30 起），這裡只會動 v5.9/ 裡面。產生後自己看過、測過再上傳。"""
 import sys,os,re,shutil,subprocess,datetime
 U,B=sys.argv[1:3];here=os.path.dirname(os.path.abspath(__file__));tmp=os.path.join(B,'.tmp_big')
-OU='https://nickenvsjcc-workspace.github.io/Red-Star-Fireline-Ultra/';NU='https://nickenvsjcc-workspace.github.io/Red-Star-Fireline-simple-version/'
+if not os.path.abspath(B).endswith('v5.9'):sys.exit('輸出位置要是大屏版 repo 的 v5.9/，不能是主網址')
+OU='https://nickenvsjcc-workspace.github.io/Red-Star-Fireline-Ultra/';NU='https://nickenvsjcc-workspace.github.io/Red-Star-Fireline-simple-version/v5.9/'
 T='赤星火線 大屏版｜雙人同機、左右分割的免費射擊遊戲'
 shutil.rmtree(tmp,ignore_errors=True)
 shutil.copytree(U,tmp,ignore=shutil.ignore_patterns('.git','guide','*.md','manifest.json','ai-ack.json','sitemap.xml','robots.txt','LICENSE'))
@@ -21,7 +22,7 @@ a=a.replace('支援手機與平板觸控、鍵盤滑鼠、手把','支援教室�
 b=b.replace('<h1>赤星火線 Ultra','<h1>赤星火線 大屏版')
 k='<div class="lgSub">登入後保存戰績';assert b.count(k)==1;b=b.replace(k,k+'。大屏版的帳號和 Ultra 分開')
 open(p,'w',encoding='utf8').write(a+b)
-p=tmp+'/sw.js';s=open(p,encoding='utf8').read();s=s.replace("'rsfu-","'rsfb-").replace('/^rsfu-/','/^rsfb-|^rsf-(cache|media)-/')   # 和 Ultra 同網域，快取名稱要分開；v3.9 留下的舊快取清掉
+p=tmp+'/sw.js';s=open(p,encoding='utf8').read();s=s.replace("'rsfu-","'rsfb-").replace('/^rsfu-/','/^rsfb-/')   # 和 Ultra、主網址的 v3.9 同網域，快取名稱要分開，也不能清別人的
 assert s.count('rsfb-')==3 and "'rsfu-" not in s;open(p,'w',encoding='utf8').write(s)
 # 和 Ultra 完全分開：雲端資料、連線房間、本機存檔都用自己的。每一處都要剛好找到指定次數，少一處就停
 g=[x for x in os.listdir(tmp+'/js') if x.startswith('g2-')][0];q=tmp+'/js/'+g;j=open(q,encoding='utf8').read()
@@ -50,10 +51,8 @@ p=tmp+'/index.html';h=open(p,encoding='utf8').read().replace(g,ng);open(p,'w',en
 open(tmp+'/ai-ack.json','w').write('{}\n')
 p=tmp+'/check/index.html';c=open(p,encoding='utf8').read();c=c.replace("'rsf-diag'","'big-diag'").replace("'rsf_diag'","'big:rsf_diag'").replace("'rsf_try'","'big:rsf_try'");open(p,'w',encoding='utf8').write(c)
 v=re.search(r'"softwareVersion":\s*"([\d.]+)"',a)[1];d=datetime.date.today().isoformat()
-open(tmp+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n</urlset>\n'%(NU,d))
-open(tmp+'/robots.txt','w').write('User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n'%NU)
 for f in os.listdir(B):
-    if f in('.git','.tmp_big','v3.9','大屏工具','README.md','LICENSE'):continue
+    if f in('.git','.tmp_big','README.md','LICENSE'):continue
     q=os.path.join(B,f);shutil.rmtree(q) if os.path.isdir(q) else os.remove(q)
 for f in os.listdir(tmp):shutil.move(os.path.join(tmp,f),B)
 os.rmdir(tmp);print('大屏版',v,'完成')
