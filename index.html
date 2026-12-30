@@ -906,7 +906,7 @@ body{background:var(--paper-l);color:var(--ink)}
 
 <div id="menu" class="ov show"><div class="panel">
   <div class="logo"><span class="b">赤星</span><span class="o">火線</span><span class="by">By Nicken and Justin</span></div>
-  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v3.9.1</div>
+  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v3.9.2</div>
   <button class="acChip" id="acChip">登入／建立帳號</button>
   <div class="modes m3">
     <button class="mode sq k1" id="goC">經典模式<br><small>原本的 1v1 對戰</small></button>
@@ -3119,7 +3119,7 @@ function gather(slot,rdt){
   if(KQ[slot].j){inp.jump=true;KQ[slot].j=0;}if(KQ[slot].r){inp.reload=true;KQ[slot].r=0;}if(KQ[slot].s){inp.scope=true;KQ[slot].s=0;}if(KQ[slot].w){inp.swap=true;KQ[slot].w=0;}if(KQ[slot].c){inp.crouch=true;KQ[slot].c=0;}
   if(G.two&&SRC[slot]==='kb'&&p.ammo===0)inp.reload=true;
   var T=TCH[slot];
-  if(T.joy.id!==null){var r=11*UIU,sgn=RECTS[slot].rot?-1:1,jx=(T.joy.x-T.joy.ox)/r*sgn,jy=(T.joy.y-T.joy.oy)/r*sgn,l=Math.sqrt(jx*jx+jy*jy);if(l>1){jx/=l;jy/=l;l=1;}if(l>0.12){var f=(l-0.12)/0.88/l;inp.mx+=jx*f;inp.mz-=jy*f;}}
+  if(T.joy.id!==null){var r=T.joy.r||11*UIU,sgn=RECTS[slot].rot?-1:1,jx=(T.joy.x-T.joy.ox)/r*sgn,jy=(T.joy.y-T.joy.oy)/r*sgn,l=Math.sqrt(jx*jx+jy*jy);if(l>1){jx/=l;jy/=l;l=1;}if(l>0.12){var f=(l-0.12)/0.88/l;inp.mx+=jx*f;inp.mz-=jy*f;}}
   if(T.fire.id!==null)inp.fire=true;
   if(T.jq){inp.jump=true;T.jq=false;}if(T.rq){inp.reload=true;T.rq=false;}if(T.sq){inp.scope=true;T.sq=false;}if(T.wq){inp.swap=true;T.wq=false;}if(T.cq){inp.crouch=true;T.cq=false;}
   var gp=PADS[slot];
@@ -4186,8 +4186,15 @@ function updRects(){for(var s=0;s<2;s++){var H_=HUD[s];H_.rf=btnRect(H_.bf);H_.r
 function slotAt(x,y){if(!G.two)return 0;if(G.tb)return y<innerHeight/2?1:0;return x>=innerWidth/2?1:0;}
 function toLocal(s,sx,sy){var r=RECTS[s];return r.rot?[r.x+r.w-sx,r.y+r.h-sy]:[sx-r.x,sy-r.y];}
 function pulse(el){el.classList.add('on');setTimeout(function(){el.classList.remove('on');},130);}
-function showJoy(s){var H_=HUD[s],T=TCH[s],lc=toLocal(s,T.joy.ox,T.joy.oy);H_.jb.style.left=lc[0]+'px';H_.jb.style.top=lc[1]+'px';H_.jk.style.left=lc[0]+'px';H_.jk.style.top=lc[1]+'px';H_.jb.style.display=H_.jk.style.display='block';H_.jh.style.display='none';}
-function moveJoy(s){var H_=HUD[s],T=TCH[s],r=11*UIU,sg=RECTS[s].rot?-1:1,dx=(T.joy.x-T.joy.ox)*sg,dy=(T.joy.y-T.joy.oy)*sg,l=Math.sqrt(dx*dx+dy*dy),lc=toLocal(s,T.joy.ox,T.joy.oy);if(l>r){dx*=r/l;dy*=r/l;}H_.jk.style.left=(lc[0]+dx)+'px';H_.jk.style.top=(lc[1]+dy)+'px';}
+/* v3.9.2 底座固定在原本（或自訂）的位置，只有中間的桿子動。
+   按在底座附近：從底座中心算方向；按在別的地方：從按下的那一點算。底座都不會跟著手指跑 */
+function showJoy(s){var H_=HUD[s],J=TCH[s].joy,q=H_.jh.getBoundingClientRect(),r=11*UIU,dx,dy,lc,t;
+  J.k=q.width?q.width/(2*r):1;J.r=r*J.k;J.hx=q.width?q.left+q.width/2:J.x;J.hy=q.width?q.top+q.height/2:J.y;
+  dx=J.x-J.hx;dy=J.y-J.hy;if(dx*dx+dy*dy<J.r*J.r*1.82){J.ox=J.hx;J.oy=J.hy;}else{J.ox=J.x;J.oy=J.y;}
+  lc=toLocal(s,J.hx,J.hy);t=Math.abs(J.k-1)<0.01?'':'scale('+J.k+')';H_.jb.style.left=lc[0]+'px';H_.jb.style.top=lc[1]+'px';
+  H_.jb.style.webkitTransform=H_.jb.style.transform=H_.jk.style.webkitTransform=H_.jk.style.transform=t;
+  H_.jb.style.display=H_.jk.style.display='block';H_.jh.style.display='none';moveJoy(s);}
+function moveJoy(s){var H_=HUD[s],J=TCH[s].joy,r=J.r||11*UIU,sg=RECTS[s].rot?-1:1,dx=(J.x-J.ox)*sg,dy=(J.y-J.oy)*sg,l=Math.sqrt(dx*dx+dy*dy),lc=toLocal(s,J.hx,J.hy);if(l>r){dx*=r/l;dy*=r/l;}H_.jk.style.left=(lc[0]+dx)+'px';H_.jk.style.top=(lc[1]+dy)+'px';}
 function hideJoy(s){var H_=HUD[s];H_.jb.style.display=H_.jk.style.display='none';H_.jh.style.display='flex';}
 var tl=$('#tl');
 function tBegin(){if(G.state!=='play'||G.paused)return false;initAudio();setTouch(true);if(rectsDirty)updRects();return true;}
@@ -4616,7 +4623,7 @@ function sha256(str){
 
 var AC={pro:null,id:null,h:null,board:{w:null,l:null},tab:'w',cloudOK:null,busy:false,boardT:0};
 var AC_KEY='rsf_acct_v1',AC_SESS='rsf_sess_v1',AC_PEP='redstar-fireline|acct|v1|';
-var APP_VER='v3.9.1';
+var APP_VER='v3.9.2';
 /* ---------- 段位：每 300 分一個段位，每段位分 III／II／I 三級（每級 100 分），大師不分級 ---------- */
 var TIERS=[[0,'青銅'],[300,'白銀'],[600,'黃金'],[900,'白金'],[1200,'鑽石'],[1500,'大師']];
 function tierIdx(p){var k=0;for(var i=0;i<TIERS.length;i++)if(p>=TIERS[i][0])k=i;return k;}
