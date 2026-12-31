@@ -858,7 +858,7 @@ body{background:var(--paper-l);color:var(--ink)}
 
 <div id="menu" class="ov show"><div class="panel">
   <div class="logo"><span class="b">赤星</span><span class="o">火線</span><span class="by">By Nicken and Justin</span></div>
-  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v3.9.3</div>
+  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v3.9.4</div>
   <button class="acChip" id="acChip">登入／建立帳號</button>
   <div class="modes m3">
     <button class="mode sq k1" id="goC">經典模式<br><small>原本的 1v1 對戰</small></button>
@@ -1065,7 +1065,7 @@ body{background:var(--paper-l);color:var(--ink)}
     <h4>地圖（選武器前選擇；熔毀倒數選完地圖直接開打）</h4>
     <p>超空曠：完全沒有掩體的超大平原（120×80 公尺）；倒數結束前和開打後 0.01 秒內不能開鏡。<br>經典：原本的對稱競技場。<br>工廠：機台、輸送帶和二樓走道。<br>城市：街道、車輛、大樓和中央噴水池，後巷可以繞背。<br>圓形：圓形競技場，中間有一圈圓柱掩體。</p>
     <h4>武器（開局前選擇）</h4>
-    <p>步槍：全能型，中遠距離都好用。<br>衝鋒槍：射速快、跑最快，近距離強。<br>輕機槍：射速和傷害都高、彈匣 75 發，但跑步和轉身最慢、換彈最久。<br>狙擊槍：爆頭 300（一槍斃命）、身體 150、四肢 75；彈匣 3 發，換彈 3.6 秒。<br>霰彈槍：一發 8 顆彈丸，貼臉最強，距離一遠就沒力；像真的霰彈槍一樣一顆一顆裝填，打一發補一發，裝到一半也能直接開火。<br>所有槍都能開鏡（右鍵／E／手把 LT）：開鏡比較準、畫面稍微放大，但走比較慢。<br>子彈會飛一段時間、受重力往下掉：打移動中的人要瞄前面一點，很遠要瞄高一點。</p>
+    <p>步槍：全能型，中遠距離都好用。<br>衝鋒槍：射速快、跑最快，近距離強。<br>輕機槍：射速和傷害都高、彈匣 75 發，但跑步和轉身最慢、換彈最久。<br>狙擊槍：爆頭 300（一槍斃命）、身體 150、四肢 75；彈匣 3 發，換彈 3.6 秒。<br>霰彈槍：一發 8 顆彈丸，貼臉最強，距離一遠就沒力；像真的霰彈槍一樣一顆一顆裝填，打一發補一發，裝到一半也能直接開火。<br>所有槍都能開鏡（右鍵／E／手把 LT）：開鏡比較準、畫面稍微放大，但走比較慢。<br>子彈會飛一段時間、受重力往下掉：打移動中的人要瞄前面一點，很遠要瞄高一點。狙擊槍例外：開鏡後按下去就到，直接瞄準身體就好。</p>
     <h4>手機 / 平板（iPhone、iPad、Android）</h4>
     <p>建議橫向遊玩。iPhone 沒有聲音時，請關掉側邊的靜音開關。<br>iPhone / iPad：Safari「分享」→「加入主畫面」，就能像 App 一樣全螢幕開啟。<br>Android：Chrome 右上角選單 →「加到主畫面」。</p>
     <h4>規則</h4>
@@ -1631,7 +1631,7 @@ var WEAP={
       [0,-.088,.05,.045,.1,.05,'blk',-.3],[0,-.055,-.02,.012,.03,.05,'blk'],
       [0,-.012,.165,.056,.076,.08,'dark'],[0,-.035,.28,.06,.11,.16,'dark',-.12],[0,-.04,.36,.064,.12,.012,'blk',-.12],
       [-.032,-.07,-.61,.012,.13,.012,'blk',-.55],[.032,-.07,-.61,.012,.13,.012,'blk',-.55],[0,-.022,-.635,.08,.014,.016,'blk']]},
-  sniper:{name:'狙擊槍',desc:'唯一分部位傷害的槍：爆頭 300（一槍斃命）、身體 150、手腳 75。彈匣只有 3 發、換彈 3.6 秒；射速慢、一定要開鏡才準，跑步和轉身很笨重。',stat:[100,8,100,28],dt:1.5,mag:3,reload:3.6,pel:1,dmg:[75,150,300],turn:0.85,hip:0.09,base:0.0004,move:0.09,air:0.12,bloom:0,kick:0.05,grow:0,yawK:0,speed:0.86,adsSpd:0.55,adsT:14,vel:480,f0:999,f1:1000,fmin:1,pref:25,scope:4,bolt:true,
+  sniper:{name:'狙擊槍',desc:'唯一分部位傷害的槍：爆頭 300（一槍斃命）、身體 150、手腳 75。彈匣只有 3 發、換彈 3.6 秒；射速慢、一定要開鏡才準，跑步和轉身很笨重。',stat:[100,8,100,28],dt:1.5,mag:3,reload:3.6,pel:1,dmg:[75,150,300],turn:0.85,hip:0.09,base:0.0004,move:0.09,air:0.12,bloom:0,kick:0.05,grow:0,yawK:0,speed:0.86,adsSpd:0.55,adsT:14,vel:4800000,vel0:480,f0:999,f1:1000,fmin:1,pref:25,scope:4,bolt:true,
     muz:-0.69,lh:[-0.005,-0.05,-0.22],tp:{len:1.05,c:'olive',scope:true},sight:{y:.085,z:.12},
     parts:[[0,0,-.02,.062,.075,.34,'olive'],[0,-.012,-.22,.06,.05,.22,'olive'],[0,.012,-.42,.03,.03,.46,'blk'],[0,.012,-.665,.042,.042,.06,'blk'],[-.021,.012,-.665,.002,.024,.035,'olive'],[.021,.012,-.665,.002,.024,.035,'olive'],
       [0,.085,-.05,.046,.046,.26,'blk'],[0,.085,-.2,.066,.066,.05,'blk'],[0,.085,-.2265,.05,.05,.003,'acc'],[0,.085,.1,.058,.058,.04,'blk'],[0,.114,-.05,.02,.014,.02,'blk'],[.03,.085,-.05,.014,.02,.02,'blk'],
@@ -2395,13 +2395,13 @@ function shootRev(p,e,W){
   if(p.revLive==null||p.revI==null)revLoad(p);
   var live=p.revI===p.revLive;p.revI++;
   p.ammo--;p.st.sh++;
-  var yaw=p.yaw+p.recoilY+p.drX,pit=p.pitch+p.recoilP+p.drY;
+  var ac=aimCam(p),yaw=ac[3]+p.drX,pit=ac[4]+p.drY;
   if(p.bot){var Db=DIFF[G.diff]||DIFF.normal;yaw+=rand(-1,1)*Db.err*0.15;pit+=rand(-1,1)*Db.err*0.12;}
   var cp=Math.cos(pit),sp_=Math.sin(pit),sy=Math.sin(yaw),cy=Math.cos(yaw);
   var fx=-sy*cp,fy=sp_,fz=-cy*cp,rx=cy,rz=-sy,ux=sp_*sy,uy=cp,uz=sp_*cy;
   var a=Math.random()*TAU,r=Math.sqrt(Math.random())*p.spread,ca=Math.cos(a)*r,sa=Math.sin(a)*r;
   var dx=fx+rx*ca+ux*sa,dy=fy+uy*sa,dz=fz+rz*ca+uz*sa,L=Math.sqrt(dx*dx+dy*dy+dz*dz);dx/=L;dy/=L;dz/=L;
-  var ex=p.pos[0],ey=p.pos[1]+eyeOf(p),ez=p.pos[2],of=1;
+  var ex=ac[0],ey=ac[1],ez=ac[2],of=1;
   p.lastShot=0;p.flashT=0.05;p.flashR=Math.random()*PI;p.vm.kick=1.6;p.recoilP+=W.kick;p.recoilY+=rand(-1,1)*0.01;p.shots++;
   if(!live){
     spawnParts(ex+fx*1.2+rx*0.15,ey+fy*1.2-0.12,ez+fz*1.2+rz*0.15,fx,fy+0.3,fz,[.75,.75,.78],4,1.2);
@@ -2421,29 +2421,41 @@ function shootRev(p,e,W){
 var SHAKE={rifle:0.32,smg:0.2,lmg:0.42,shotgun:0.85,sniper:1,revolver:0.7,hotrev:0.7};
 function shoot(p,e){if(hv(p,'terror')&&terrorRoll(p,e))return;var t0=trcI,b0=boomI;if(isLoc(p))p.shk=Math.min(1.3,(p.shk||0)+(SHAKE[p.w]||0.4));var pr=shoot0(p,e);if(NET.on&&isLoc(p))netShotFx(p,t0,b0,pr);}
 /* ---------- v3.0：真實彈道 ----------
-   子彈不再是瞬間命中：每顆子彈有出膛速度（步槍 330 m/s、狙擊槍 480 m/s…），會飛一段時間、受重力往下掉。
+   子彈不再是瞬間命中：每顆子彈有出膛速度（步槍 330 m/s…），會飛一段時間、受重力往下掉。
+   v3.9.4：狙擊槍 4,800,000 m/s（480 的一萬倍），等於按下去就到，不用提前量也不會往下掉。
    打移動中的對手要稍微瞄前面一點，遠距離要瞄高一點。命中判定在開槍的人那邊算（線上對戰也一樣）。 */
 var BGRAV=9.8,BUL=[],bulI=0,SHOTN=0,SHOTS={};
 for(var bi_=0;bi_<140;bi_++)BUL.push({on:false});
+/* v3.9.4 子彈跟著鏡頭走：走路、上台階、落地時鏡頭會晃，以前子彈沒有算進去，就會跟準心對不上。
+   [x, y, z, yaw, pitch]，算法和 camFrom 一樣，只少了開槍瞬間的震動 */
+function aimCam(p){var y=p.pos[1]+eyeOf(p),yw=p.yaw+p.recoilY,pt=p.pitch+p.recoilP,x=p.pos[0],z=p.pos[2];if(p.bot||p.remote)return [x,y,z,yw,pt];
+  y+=p.stepSmooth+p.landY+p.moveAmt*(0.0175-Math.abs(Math.sin(p.walkPhase))*0.035);
+  if(SET.shake!=='0'){var sw=Math.sin(p.walkPhase)*0.034*p.moveAmt*(1-0.75*p.scopeAmt);x+=Math.cos(p.yaw)*sw;z-=Math.sin(p.yaw)*sw;y+=p.landY*0.9;pt+=p.landY*0.55;}
+  return [x,y,z,yw,pt];}
+/* 狙擊槍的光跡：子彈一格就飛完，所以直接從槍口拉一條線到打中的地方 */
+function snTrace(ox,oy,oz,dx,dy,dz,mx,my,mz,p,e){RW_HARD=!!hv(p,'ap');var t=rayWorld(ox,oy,oz,dx,dy,dz,MAP.far);RW_HARD=false;var h=e&&e.alive?rayPlayer(ox,oy,oz,dx,dy,dz,e,t):-1;if(h>=0)t=h;
+  var q=TRC[trcI++%TRC.length];q.life=0.14;q.bx=ox+dx*t;q.by=oy+dy*t;q.bz=oz+dz*t;
+  var k=p.scopeAmt>0.5?Math.min(3.5/Math.max(t,0.1),0.5):0;q.ax=mx+(q.bx-mx)*k;q.ay=my+(q.by-my)*k;q.az=mz+(q.bz-mz)*k;}   /* 開鏡時從前面一點開始畫，才不會在鏡裡變成一大塊擋住準心 */
 function shoot0(p,e){
   var W=WEAP[p.w];
   if(W.revolver){shootRev(p,e,W);return null;}
   if(!hv(p,'infammo'))p.ammo--;p.st.sh++;
-  var yaw=p.yaw+p.recoilY+p.drX,pit=p.pitch+p.recoilP+p.drY;
+  var ac=aimCam(p),yaw=ac[3]+p.drX,pit=ac[4]+p.drY;
   if(p.bot&&W.scope){var Db=DIFF[G.diff]||DIFF.normal;yaw+=rand(-1,1)*Db.err*0.2;pit+=rand(-1,1)*Db.err*0.16;}
   var cp=Math.cos(pit),sp_=Math.sin(pit),sy=Math.sin(yaw),cy=Math.cos(yaw);
   var fx=-sy*cp,fy=sp_,fz=-cy*cp,rx=cy,rz=-sy,ux=sp_*sy,uy=cp,uz=sp_*cy;
-  var ex=p.pos[0],ey=p.pos[1]+eyeOf(p),ez=p.pos[2],multi=W.pel>1,of=1-p.scopeAmt,V=W.bow?18+52*p.bowC:(W.vel||300)*(hv(p,'newton')?0.35:1);   /* 牛頓：子彈變慢，拋物線很明顯 */
+  var ex=ac[0],ey=ac[1],ez=ac[2],multi=W.pel>1,of=1-p.scopeAmt,V=W.bow?18+52*p.bowC:(hv(p,'newton')?(W.vel0||W.vel||300)*0.35:(e&&e.btT>0&&W.vel0)||W.vel||300),pin=!!W.scope&&!p.bot&&p.scopeAmt>0.8&&!hv(p,'recoil');   /* pin：狙擊槍開鏡後不散布，移動、跳躍都打在準心上 */   /* 牛頓：子彈變慢，拋物線很明顯 */
   var sid=++SHOTN,S={p:p,e:e,w:p.w,tot:0,zb:-1,n:0,mul:(hv(p,'glass')?1.5:1)*berserkMul(p)*(hv(p,'scarce')?3:1)*(hv(p,'trade')?1/3:1),bowD:W.bow?35+85*p.bowC:0};SHOTS[sid]=S;
   var sideX=0.16;if(hv(p,'akimbo')&&!W.bow){p.akS=1-(p.akS|0);if(p.akS)sideX=-0.16;}   /* 不狂戰士：左右兩把輪流 */
   var btChk=e&&hv(e,'bullettime')&&e.alive&&e.btT<=0&&e.btCD<=0,out=[];
   var mx=ex+(rx*sideX-ux*0.13)*of+fx*0.9,my=ey-uy*0.13*of-0.04*(1-of)+fy*0.9,mz=ez+(rz*sideX-uz*0.13)*of+fz*0.9;
   for(var k=0;k<W.pel;k++){
-    var a=Math.random()*TAU,r=Math.sqrt(Math.random())*p.spread,ca=Math.cos(a)*r,sa=Math.sin(a)*r;
+    var a=Math.random()*TAU,r=pin?0:Math.sqrt(Math.random())*p.spread,ca=Math.cos(a)*r,sa=Math.sin(a)*r;
     var dx=fx+rx*ca+ux*sa,dy=fy+uy*sa,dz=fz+rz*ca+uz*sa,L=Math.sqrt(dx*dx+dy*dy+dz*dz);dx/=L;dy/=L;dz/=L;
     if(e&&e.alive&&(hv(p,'aimbot')||btChk)){var tw=rayWorld(ex,ey,ez,dx,dy,dz,MAP.far);
       if(hv(p,'aimbot')&&rayPlayer(ex,ey,ez,dx,dy,dz,e,tw)<0){var hm=homeTo(ex,ey,ez,dx,dy,dz,tw,e);if(hm){dx=hm[0];dy=hm[1];dz=hm[2];}}
-      if(btChk&&rayNear(ex,ey,ez,dx,dy,dz,tw,e)){triggerBT(e);btChk=false;}}
+      if(btChk&&rayNear(ex,ey,ez,dx,dy,dz,tw,e)){triggerBT(e);btChk=false;if(W.vel0)V=Math.min(V,W.vel0);}}
+    if(V>1e4)snTrace(ex,ey,ez,dx,dy,dz,mx,my,mz,p,e);
     var b=BUL[bulI++%BUL.length];
     b.on=true;b.vis=false;b.sid=sid;b.own=p.i;b.w=p.w;b.x=ex;b.y=ey;b.z=ez;b.vx=dx*V;b.vy=dy*V;b.vz=dz*V;b.d=0;b.life=2.2;
     b.bnc=hv(p,'bounce')?1:0;b.ex=hv(p,'explode')&&(!multi||k<3);b.tr=k<(multi?3:1);b.mx=mx;b.my=my;b.mz=mz;b.multi=multi;S.n++;
@@ -2466,10 +2478,11 @@ function bulVis(pr,w,own){
 }
 function bulEnd(b){b.on=false;if(!b.vis){var S=SHOTS[b.sid];if(S)S.n--;}}
 function bulStep(dt){
-  var i,b;
+  var i,b,mxL=MAP.far*1.6;
   for(i=0;i<BUL.length;i++){b=BUL[i];if(!b.on)continue;
     b.life-=dt;if(b.life<=0){bulEnd(b);continue;}
     var bg=BGRAV*(b.g||1),ox=b.x,oy=b.y,oz=b.z,nx=ox+b.vx*dt,ny=oy+b.vy*dt-0.5*bg*dt*dt,nz=oz+b.vz*dt;b.vy-=bg*dt;
+    var fL=Math.sqrt((nx-ox)*(nx-ox)+(ny-oy)*(ny-oy)+(nz-oz)*(nz-oz));if(fL>mxL){fL=mxL/fL;nx=ox+(nx-ox)*fL;ny=oy+(ny-oy)*fL;nz=oz+(nz-oz)*fL;}
     var sx=nx-ox,sy=ny-oy,sz=nz-oz,L=Math.sqrt(sx*sx+sy*sy+sz*sz);if(L<1e-6)continue;var dx=sx/L,dy=sy/L,dz=sz/L;
     var tw=rayWorld(ox,oy,oz,dx,dy,dz,L),hax=RH.ax,hsg=RH.sg,hb_=RH.b;
     if(b.ap&&hb_&&!hb_.hard){   /* 穿甲彈：在掩體上留下彈孔後繼續飛，只有地板和外牆擋得住 */
@@ -2920,7 +2933,7 @@ function updBot(p,e,dt,live,frozen){
   if(!(ai.sees&&e.alive)&&!WEAP[p.w].scope)p.scoped=false;
   if(ai.sees&&e.alive){
     ai.reactT-=dt;
-    var Wl=WEAP[p.w],tof=Wl.vel?distE/Wl.vel:0,ld=(G.diff==='easy'?0.45:(G.diff==='hard'?1:0.8))*tof,lxE=dxE+e.vel[0]*ld,lzE=dzE+e.vel[2]*ld;   /* 子彈要飛一段時間：瞄對手前進方向的前面一點、遠的話瞄高一點 */
+    var Wl=WEAP[p.w],tof=Wl.vel?distE/(hv(p,'newton')&&Wl.vel0||Wl.vel):0,ld=(G.diff==='easy'?0.45:(G.diff==='hard'?1:0.8))*tof,lxE=dxE+e.vel[0]*ld,lzE=dzE+e.vel[2]*ld;   /* 子彈要飛一段時間：瞄對手前進方向的前面一點、遠的話瞄高一點 */
     var dYaw=Math.atan2(-lxE,-lzE),dPit=Math.atan2(e.pos[1]+((ai.head?1.66:1.15)-CR_DROP*(e.crA||0))*scl(e)-ey+0.5*BGRAV*tof*tof,distE);
     if(!Wl.scope&&!Wl.none)p.scoped=distE>7&&Wl.pel===1&&ai.reactT<0.25;
     var k=Math.exp(-dt/D.settle);ai.errY*=k;ai.errP*=k;
@@ -4573,7 +4586,7 @@ function sha256(str){
 
 var AC={pro:null,id:null,h:null,board:{w:null,l:null},tab:'w',cloudOK:null,busy:false,boardT:0};
 var AC_KEY='rsf_acct_v1',AC_SESS='rsf_sess_v1',AC_PEP='redstar-fireline|acct|v1|';
-var APP_VER='v3.9.3';
+var APP_VER='v3.9.4';
 /* ---------- 段位：每 300 分一個段位，每段位分 III／II／I 三級（每級 100 分），大師不分級 ---------- */
 var TIERS=[[0,'青銅'],[300,'白銀'],[600,'黃金'],[900,'白金'],[1200,'鑽石'],[1500,'大師']];
 function tierIdx(p){var k=0;for(var i=0;i<TIERS.length;i++)if(p>=TIERS[i][0])k=i;return k;}
