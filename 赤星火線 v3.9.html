@@ -858,7 +858,7 @@ body{background:var(--paper-l);color:var(--ink)}
 
 <div id="menu" class="ov show"><div class="panel">
   <div class="logo"><span class="b">赤星</span><span class="o">火線</span><span class="by">By Nicken and Justin</span></div>
-  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v3.9.2</div>
+  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v3.9.3</div>
   <button class="acChip" id="acChip">登入／建立帳號</button>
   <div class="modes m3">
     <button class="mode sq k1" id="goC">經典模式<br><small>原本的 1v1 對戰</small></button>
@@ -1133,7 +1133,6 @@ body{background:var(--paper-l);color:var(--ink)}
 <div id="pause" class="ov"><div class="box" style="min-width:calc(50*var(--u))">
   <div class="htitle">暫停</div>
   <button class="big" id="resume">繼續</button>
-  <button class="big alt" id="restart">重新開始</button>
   <button class="big alt" id="blkBtn">黑屏</button>
   <button class="big alt" id="toMenu">回主選單</button>
 </div></div>
@@ -4387,7 +4386,7 @@ function startMatch(two,ev){
     var pw=G.players[s].w;H_.wn.textContent=WEAP[pw].name;H_.el.classList.toggle('sn',pw==='sniper');
     H_.tag.style.display=two?'block':'none';H_.tag.textContent=s===0?'P1':'P2';H_.tag.style.background=s===0?'#2f6fd6':'#e86a2c';
     H_.el.classList.remove('dead','evdraw','bt','slowed');H_.hm.style.opacity=0;H_.tm.classList.remove('hot');H_.bbar.classList.remove('hot','me');H_.bvig.className='bvig';H_.bfl.classList.remove('f');H_.L={};}
-  hudsEl.classList.toggle('netc',NET.on&&NET.cl);$('#restart').style.display=NET.on?'none':'';$('#toMenu').textContent=NET.on?'離開房間':'回主選單';
+  hudsEl.classList.toggle('netc',NET.on&&NET.cl);$('#toMenu').textContent=NET.on?'離開房間':'回主選單';
   hudsEl.classList.toggle('evm',G.event);hudsEl.classList.toggle('potm',G.potato);document.body.classList.remove('drawing');
   $('#menu').classList.remove('show');$('#over').classList.remove('show');$('#pause').classList.remove('show');$('#pick').classList.remove('show');$('#evMenu').classList.remove('show');$('#potMenu').classList.remove('show');$('#clMenu').classList.remove('show');
   hudsEl.style.display='block';tl.style.display='block';$('#pauseBtn').style.display='flex';
@@ -4518,7 +4517,6 @@ $('#go1').addEventListener('click',function(){showMapPick(false,false);});
 $('#go2').addEventListener('click',function(){showMapPick(true,false);});
 $('#resume').addEventListener('click',resumeGame);
 $('#blkBtn').addEventListener('click',blkOn);
-$('#restart').addEventListener('click',function(){startMatch(G.two,curMode());});
 $('#toMenu').addEventListener('click',function(){if(G.online&&RM.stage!=='idle')rmLeave();toMenu();});
 $('#again').addEventListener('click',function(){if(G.online){rmBackToLobby();return;}var t=G.two,ev=curMode();toBg();showMapPick(t,ev);});
 $('#overMenu').addEventListener('click',function(){if(G.online&&RM.stage!=='idle')rmLeave();toMenu();});
@@ -4575,7 +4573,7 @@ function sha256(str){
 
 var AC={pro:null,id:null,h:null,board:{w:null,l:null},tab:'w',cloudOK:null,busy:false,boardT:0};
 var AC_KEY='rsf_acct_v1',AC_SESS='rsf_sess_v1',AC_PEP='redstar-fireline|acct|v1|';
-var APP_VER='v3.9.2';
+var APP_VER='v3.9.3';
 /* ---------- 段位：每 300 分一個段位，每段位分 III／II／I 三級（每級 100 分），大師不分級 ---------- */
 var TIERS=[[0,'青銅'],[300,'白銀'],[600,'黃金'],[900,'白金'],[1200,'鑽石'],[1500,'大師']];
 function tierIdx(p){var k=0;for(var i=0;i<TIERS.length;i++)if(p>=TIERS[i][0])k=i;return k;}
